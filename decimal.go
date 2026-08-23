@@ -1816,7 +1816,7 @@ func (d Decimal) MarshalJSON() ([]byte, error) {
 func (d *Decimal) UnmarshalBinary(data []byte) error {
 	// Verify we have at least 4 bytes for the exponent. The GOB encoded value
 	// may be empty.
-	if len(data) < 4 {
+	if len(data) < 3 {
 		return fmt.Errorf("error decoding binary %v: expected at least 4 bytes, got %d", data, len(data))
 	}
 
