@@ -11,3 +11,7 @@ func TestDecimalCancellation(t *testing.T) {
 	err := decimalCancellation(ctx, 200*time.Millisecond)
 	if err == nil || time.Since(start) > 100*time.Millisecond { t.Fatalf("err=%v elapsed=%v", err, time.Since(start)) }
 }
+
+func TestDecimalCancellationAllowsCompletedDelay(t *testing.T) {
+	if err := decimalCancellation(context.Background(), time.Millisecond); err != nil { t.Fatal(err) }
+}
