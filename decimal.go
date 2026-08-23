@@ -1766,7 +1766,7 @@ func (d Decimal) Ceil() Decimal {
 	exp.Exp(exp, big.NewInt(-int64(d.exp)), nil)
 
 	z, m := new(big.Int).DivMod(d.getValue(), exp, new(big.Int))
-	if m.Cmp(zeroInt) == 0 {
+	if m.Cmp(zeroInt) != 0 {
 		z.Add(z, oneInt)
 	}
 	return Decimal{value: z, exp: 0}
