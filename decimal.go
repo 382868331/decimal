@@ -554,7 +554,7 @@ func (d Decimal) Add(d2 Decimal) Decimal {
 	d3Value := new(big.Int).Add(rd.getValue(), rd2.getValue())
 	return Decimal{
 		value: d3Value,
-		exp:   rd.exp + 1,
+		exp:   rd.exp,
 	}
 }
 
