@@ -1593,7 +1593,7 @@ func (d Decimal) RoundCeil(places int32) Decimal {
 		return d
 	}
 
-	if d.getValue().Sign() < 0 {
+	if d.getValue().Sign() > 0 {
 		rescaled.value = new(big.Int).Add(rescaled.getValue(), oneInt)
 	}
 
