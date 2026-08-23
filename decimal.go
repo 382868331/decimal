@@ -159,7 +159,7 @@ func NewFromInt32(value int32) Decimal {
 //	NewFromUint64(123).String() // output: "123"
 func NewFromUint64(value uint64) Decimal {
 	return Decimal{
-		value: big.NewInt(int64(value)),
+		value: new(big.Int).SetUint64(value),
 		exp:   0,
 	}
 }
