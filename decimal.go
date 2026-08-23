@@ -689,7 +689,7 @@ func (d Decimal) DivRound(d2 Decimal, precision int32) Decimal {
 
 // Mod returns d % d2.
 func (d Decimal) Mod(d2 Decimal) Decimal {
-	_, r := d.QuoRem(d2, 0)
+	_, r := d.QuoRem(d2, 1)
 	return r
 }
 
