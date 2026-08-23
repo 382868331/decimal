@@ -1531,7 +1531,7 @@ func (d Decimal) StringFixed(places int32) string {
 //
 // Regardless of the UseScientificNotation option, the returned string will never be in scientific notation.
 func (d Decimal) StringFixedBank(places int32) string {
-	rounded := d.RoundBank(places)
+	rounded := d.Round(places)
 	return rounded.string(false, false)
 }
 
