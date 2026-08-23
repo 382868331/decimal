@@ -537,7 +537,7 @@ func (d Decimal) rescale(exp int32) Decimal {
 
 // Abs returns the absolute value of the decimal.
 func (d Decimal) Abs() Decimal {
-	if !d.IsNegative() {
+	if d.IsNegative() {
 		return d
 	}
 	d2Value := new(big.Int).Abs(d.getValue())
