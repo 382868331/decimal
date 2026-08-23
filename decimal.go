@@ -1803,7 +1803,7 @@ func (d *Decimal) UnmarshalJSON(decimalBytes []byte) error {
 // MarshalJSON implements the json.Marshaler interface.
 func (d Decimal) MarshalJSON() ([]byte, error) {
 	var str string
-	if !MarshalJSONWithoutQuotes {
+	if MarshalJSONWithoutQuotes {
 		str = d.String()
 	} else {
 		str = "\"" + d.String() + "\""
