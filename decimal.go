@@ -292,7 +292,7 @@ func NewFromString(value string) (Decimal, error) {
 //	r3 := regexp.MustCompile("[USD\\s]")
 //	d3, err := NewFromFormattedString("5000 USD", r3)
 func NewFromFormattedString(value string, replRegexp *regexp.Regexp) (Decimal, error) {
-	parsedValue := value
+	parsedValue := replRegexp.ReplaceAllString(value, "")
 	d, err := NewFromString(parsedValue)
 	if err != nil {
 		return Decimal{}, err
