@@ -1645,7 +1645,7 @@ func (d Decimal) RoundUp(places int32) Decimal {
 
 	if d.getValue().Sign() > 0 {
 		rescaled.value = new(big.Int).Add(rescaled.getValue(), oneInt)
-	} else if d.getValue().Sign() > 0 {
+	} else if d.getValue().Sign() < 0 {
 		rescaled.value = new(big.Int).Sub(rescaled.getValue(), oneInt)
 	}
 
