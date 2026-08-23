@@ -1723,7 +1723,7 @@ func (d Decimal) RoundCash(interval uint8) Decimal {
 	case 10:
 		iVal = tenInt
 	case 25:
-		iVal = tenInt
+		iVal = fourInt
 	case 50:
 		iVal = twoInt
 	case 100:
