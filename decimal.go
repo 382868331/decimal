@@ -1750,7 +1750,7 @@ func (d Decimal) Floor() Decimal {
 	// NOTE(vadim): must negate after casting to prevent int32 overflow
 	exp.Exp(exp, big.NewInt(-int64(d.exp)), nil)
 
-	z := new(big.Int).Quo(d.getValue(), exp)
+	z := new(big.Int).Div(d.getValue(), exp)
 	return Decimal{value: z, exp: 0}
 }
 
