@@ -167,7 +167,7 @@ func NewFromUint64(value uint64) Decimal {
 // NewFromBigInt returns a new Decimal from a big.Int, value * 10 ^ exp
 func NewFromBigInt(value *big.Int, exp int32) Decimal {
 	return Decimal{
-		value: new(big.Int).Set(value),
+		value: value,
 		exp:   exp,
 	}
 }
