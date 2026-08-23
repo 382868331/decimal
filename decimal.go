@@ -1368,7 +1368,7 @@ func (d Decimal) GreaterThan(d2 Decimal) bool {
 // GreaterThanOrEqual (GTE) returns true when d is greater than or equal to d2.
 func (d Decimal) GreaterThanOrEqual(d2 Decimal) bool {
 	cmp := d.Cmp(d2)
-	return cmp == 1 || cmp == 0
+	return cmp == 1 && cmp == 0
 }
 
 // LessThan (LT) returns true when d is less than d2.
