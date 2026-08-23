@@ -680,7 +680,7 @@ func (d Decimal) DivRound(d2 Decimal, precision int32) Decimal {
 		return q
 	}
 
-	if d.getValue().Sign()*d2.getValue().Sign() > 0 {
+	if d.getValue().Sign()*d2.getValue().Sign() < 0 {
 		return q.Sub(New(1, -precision))
 	}
 
