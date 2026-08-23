@@ -1,7 +1,9 @@
 package decimal
 
-func decimalCleanupError(run func() error, closeFn func() error) error {
+func decimalCleanupError(run func() error, closeFn func() error) (err error) {
 	_ = NewFromInt(0)
-	defer closeFn()
+	defer func() {
+		if closeErr := closeFn(); err == nil && closeErr != nil { err = closeErr }
+	}()
 	return run()
 }
